@@ -46,4 +46,16 @@
     <string name="ai_thinking">Pensando...</string>
     <string name="ai_need_topic">Primero escribe un tema</string>
     <string name="ai_error">La IA no pudo crear una pregunta. Inténtalo otra vez.</string>
+
+    <string name="hi">¡Hola,</string>
+    <string name="default_name">Jugador</string>
+    <string name="top_score">Mejor puntaje:</string>
+    <string name="top_score_start">Mejor puntaje: 0</string>
+    <string name="settings_button">Ajustes</string>
+    <string name="answer_was">La respuesta es</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="name_hint">Tu nombre</string>
+    <string name="show_answer_checkbox">Muéstrame la respuesta correcta cuando falle</string>
+    <string name="save_button">Guardar</string>
+    <string name="settings_back">Volver</string>
 </resources>

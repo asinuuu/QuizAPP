@@ -46,4 +46,16 @@
     <string name="ai_thinking">Thinking...</string>
     <string name="ai_need_topic">Type a topic first</string>
     <string name="ai_error">The AI could not make a question. Try again.</string>
+
+    <string name="hi">Hi,</string>
+    <string name="default_name">Player</string>
+    <string name="top_score">Top score:</string>
+    <string name="top_score_start">Top score: 0</string>
+    <string name="settings_button">Settings</string>
+    <string name="answer_was">The answer is</string>
+    <string name="settings_title">Settings</string>
+    <string name="name_hint">Your name</string>
+    <string name="show_answer_checkbox">Show me the right answer when I miss</string>
+    <string name="save_button">Save</string>
+    <string name="settings_back">Back</string>
 </resources>

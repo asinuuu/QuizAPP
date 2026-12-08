@@ -1,6 +1,7 @@
 package alan.alan.quizapp;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -16,6 +17,13 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
 
+    public static final String PREFS_NAME = "quizPrefs";
+    public static final String NAME_KEY = "playerName";
+    public static final String SHOW_ANSWER_KEY = "showAnswer";
+    public static final String TOP_SCORE_KEY = "topScore";
+
+    SharedPreferences prefs;
+
     Question[] questions;
 
     int currentQuestion = 0;
@@ -26,9 +34,11 @@ public class MainActivity extends AppCompatActivity {
     boolean alreadyAnswered = false;
     boolean thinking = false;
     boolean usedHint = false;
+    int topScore = 0;
+    boolean showAnswer = false;
 
-    TextView scoreText, questionText, feedbackText, progressText;
-    Button trueButton, falseButton, nextButton, finishedButton, generateButton, hintButton;
+    TextView scoreText, questionText, feedbackText, progressText, greetingText, topScoreText;
+    Button trueButton, falseButton, nextButton, finishedButton, generateButton, hintButton, settingsButton;
     EditText topicInput;
 
     @Override
@@ -63,8 +73,21 @@ public class MainActivity extends AppCompatActivity {
         generateButton = findViewById(R.id.generateButton);
         hintButton = findViewById(R.id.hintButton);
         topicInput = findViewById(R.id.topicInput);
+        greetingText = findViewById(R.id.greetingText);
+        topScoreText = findViewById(R.id.topScoreText);
+        settingsButton = findViewById(R.id.settingsButton);
+
+        prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
 
         showQuestion();
+
+        settingsButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, SettingsActivity.class);
+                startActivity(intent);
+            }
+        });
 
         trueButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -162,6 +185,21 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        String name = prefs.getString(NAME_KEY, "");
+        if (name.isEmpty()) {
+            name = getString(R.string.default_name);
+        }
+        topScore = prefs.getInt(TOP_SCORE_KEY, 0);
+        showAnswer = prefs.getBoolean(SHOW_ANSWER_KEY, false);
+
+        greetingText.setText(getString(R.string.hi) + " " + name + "!");
+        topScoreText.setText(getString(R.string.top_score) + " " + String.valueOf(topScore));
+    }
+
     private void showQuestion() {
         questionText.setText(questions[currentQuestion].getText());
         currentAnswer = questions[currentQuestion].getAnswer();
@@ -206,10 +244,27 @@ public class MainActivity extends AppCompatActivity {
             } else {
                 score = score + 1;
                 feedbackText.setText(getString(R.string.right));
+                if (score > topScore) {
+                    topScore = score;
+                    SharedPreferences.Editor editor = prefs.edit();
+                    editor.putInt(TOP_SCORE_KEY, topScore);
+                    editor.apply();
+                    topScoreText.setText(getString(R.string.top_score) + " " + String.valueOf(topScore));
+                }
             }
             Toast.makeText(MainActivity.this, getString(R.string.right), Toast.LENGTH_SHORT).show();
         } else {
-            feedbackText.setText(getString(R.string.wrong));
+            if (showAnswer) {
+                String rightAnswer;
+                if (currentAnswer) {
+                    rightAnswer = getString(R.string.true_button);
+                } else {
+                    rightAnswer = getString(R.string.false_button);
+                }
+                feedbackText.setText(getString(R.string.wrong) + " " + getString(R.string.answer_was) + " " + rightAnswer + ".");
+            } else {
+                feedbackText.setText(getString(R.string.wrong));
+            }
             Toast.makeText(MainActivity.this, getString(R.string.wrong), Toast.LENGTH_SHORT).show();
         }
         scoreText.setText(getString(R.string.score) + " " + score);
